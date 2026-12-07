@@ -10,7 +10,7 @@ import (
 
 func parse_input(s string) []int {
 	lines := strings.Split(s, "\n")
-	// The input text ends with a newline, so the last 
+	// The input text ends with a newline, so the last
 	// element out of Split is not real data.
 	lines = lines[:len(lines)-1]
 
@@ -43,19 +43,28 @@ func counter(nums []int) map[int]int {
 	return m
 }
 
-// returns a list of the top n elements in an inverse_counter.
-func top(inv_cnt map[int]int, n int) []int {
+func top(cnt map[int]int, n int) []int { return _top(cnt, n, false) }
+func bot(cnt map[int]int, n int) []int { return _top(cnt, n, true) }
+
+// returns a list of the top n elements in a counter.
+// reverse actually gives you the bottom n elements.
+func _top(cnt map[int]int, n int, reverse bool) []int {
 	counts := []int{}
-	for _, count := range inv_cnt {
+	for _, count := range cnt {
 		counts = append(counts, count)
 	}
+
 	slices.Sort(counts)
+	if reverse {
+		slices.Reverse(counts)
+	}
+
 	top_counts := counts[len(counts)-n:]
 
 	var top_elements []int
 	// Find the original key.
 	for range n {
-		for k, v := range inv_cnt {
+		for k, v := range cnt {
 			// Assumes no two elements will have the same count
 			if slices.Contains(top_counts, v) && !slices.Contains(top_elements, k) {
 				top_elements = append(top_elements, k)
@@ -73,9 +82,15 @@ func main() {
 	}
 	s := string(f)
 	nums := parse_input(s)
-	inv_cnt := counter(nums)
-	top3 := top(inv_cnt, 3)
-	fmt.Println("top 3:", top3)
+	cnt := counter(nums)
+	top3 := top(cnt, 3)
+	fmt.Print("top 3:", top3, " -> ")
 	result := top3[0] * top3[1] * top3[2]
 	fmt.Println(result)
+
+	bot3 := bot(cnt, 3)
+	fmt.Print("bot 3:", bot3, " -> ")
+	result = bot3[0] * bot3[1] * bot3[2]
+	fmt.Println(result)
+
 }
