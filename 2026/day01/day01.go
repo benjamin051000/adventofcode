@@ -76,7 +76,7 @@ func _top(cnt map[int]int, n int, reverse bool) []int {
 }
 
 func main() {
-	f, err := os.ReadFile("input")
+	f, err := os.ReadFile("day01_input")
 	if err != nil {
 		panic("Couldn't read input file.")
 	}
