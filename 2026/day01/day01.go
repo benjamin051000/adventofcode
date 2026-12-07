@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -9,11 +10,17 @@ import (
 
 func parse_input(s string) []int {
 	lines := strings.Split(s, "\n")
+	// The input text ends with a newline, so the last 
+	// element out of Split is not real data.
+	lines = lines[:len(lines)-1]
+
 	var nums []int
-	for _, line := range lines {
+	for i, line := range lines {
 		// int conversion is not required, but saves memory.
 		n, err := strconv.Atoi(line)
 		if err != nil {
+			fmt.Printf("%d. \"%s\" failed to parse.\n", i, line)
+
 			panic("Input did not parse successfully.")
 		}
 		nums = append(nums, n)
@@ -60,5 +67,15 @@ func top(inv_cnt map[int]int, n int) []int {
 }
 
 func main() {
-	fmt.Println("hello")
+	f, err := os.ReadFile("input")
+	if err != nil {
+		panic("Couldn't read input file.")
+	}
+	s := string(f)
+	nums := parse_input(s)
+	inv_cnt := counter(nums)
+	top3 := top(inv_cnt, 3)
+	fmt.Println("top 3:", top3)
+	result := top3[0] * top3[1] * top3[2]
+	fmt.Println(result)
 }

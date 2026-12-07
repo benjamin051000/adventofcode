@@ -26,7 +26,8 @@ func TestPart1(t *testing.T) {
 76
 43
 43
-76`
+76
+`
 	nums := parse_input(input)
 	inv_cnt := counter(nums)
 	fmt.Println(inv_cnt)
