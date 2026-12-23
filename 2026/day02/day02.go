@@ -43,6 +43,19 @@ func Displacement(from rune, to rune) int {
 	return t - f
 }
 
+func Rearrange(program string) string {
+	counts := make([]int, 6)
+	for i, c := range "rvbgyo" {
+		counts[i] = strings.Count(program, string(c))
+	}
+	// Make the new program
+	var new_prog string
+	for i, count := range counts {
+		new_prog += strings.Repeat(string("rvbgyo"[i]), count)
+	}
+	return new_prog
+}
+
 func main() {
 	f, err := os.ReadFile("day02/day02_input")
 	if err != nil {
@@ -52,4 +65,8 @@ func main() {
 
 	total := TotalDisplacement(program)
 	fmt.Println(total)
+
+	new_prog := Rearrange(program)
+	rearranged_total := TotalDisplacement(new_prog)
+	fmt.Println("Rearranged:", rearranged_total)
 }
