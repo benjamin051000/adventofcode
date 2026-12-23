@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"sync"
 )
 
 func CountSquaresOfSize(grid []string, square_size int) int {
@@ -26,9 +27,18 @@ func CountSquares(map_ string) int {
 	grid := strings.Split(map_, "\n")
 	num_rows := len(grid) // Assume num_cols == num_rows
 
-	total_squares := 0
+	var wg sync.WaitGroup
+	results := make(chan int, num_rows)
+
 	for l := 1; l < num_rows; l++ {
-		total_squares += CountSquaresOfSize(grid, l)
+		wg.Go(func() { results <- CountSquaresOfSize(grid, l) })
+	}
+	wg.Wait()
+	close(results)
+
+	total_squares := 0
+	for result := range results {
+		total_squares += result
 	}
 
 	return total_squares
