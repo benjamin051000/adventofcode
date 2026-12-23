@@ -24,10 +24,10 @@ func CountSquaresOfSize(grid []string, square_size int) int {
 
 func CountSquares(map_ string) int {
 	grid := strings.Split(map_, "\n")
-	grid_length := len(grid[0])
+	num_rows := len(grid) // Assume num_cols == num_rows
 
 	total_squares := 0
-	for l := 1; l < grid_length; l++ {
+	for l := 1; l < num_rows; l++ {
 		total_squares += CountSquaresOfSize(grid, l)
 	}
 
